@@ -29,6 +29,6 @@ class ShoppingDiscount {
         System.out.println("Purchase Amount: " + amount);
         System.out.println("Discount: " + discount + "%");
         System.out.println("Premium Discount: " + (premium ? 5 : 0) + "%");
-        System.out.println("Final Amount: " + (int)total);
+        System.out.println("Final Amount: " + total);
     }
 }
