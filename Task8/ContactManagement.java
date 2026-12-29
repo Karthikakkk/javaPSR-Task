@@ -1,59 +1,29 @@
-
 import java.util.ArrayList;
 import java.util.Scanner;
-
-public class ContactManagement {
-
+class ContactManagement {
     public static void main(String[] args) {
-
         Scanner sc = new Scanner(System.in);
-
-        ArrayList<String> contacts = new ArrayList<>();
-
-        System.out.print("Enter Number of Contacts: ");
+        ArrayList<String> list = new ArrayList<>();
         int n = sc.nextInt();
-
         for (int i = 0; i < n; i++) {
-            System.out.print("Enter Contact Name: ");
-            String name = sc.next();
-            contacts.add(name);
+            list.add(sc.next());
         }
-
-        System.out.print("Enter Contact to Search: ");
         String search = sc.next();
-
-        if (contacts.contains(search)) {
+        if (list.contains(search)) {
             System.out.println("Contact Found: " + search);
-        }
-        else {
+        } else {
             System.out.println("Contact Not Found: " + search);
         }
-
-        System.out.print("Enter Old Contact Name: ");
         String oldName = sc.next();
-
-        System.out.print("Enter New Contact Name: ");
         String newName = sc.next();
-
-        if (contacts.contains(oldName)) {
-            int index = contacts.indexOf(oldName);
-            contacts.set(index, newName);
+        if (list.contains(oldName)) {
+            list.set(list.indexOf(oldName), newName);
             System.out.println("Contact Updated Successfully");
         }
-        else {
-            System.out.println("Contact Not Found: " + oldName);
-        }
-
-        System.out.print("Enter Contact to Delete: ");
         String delete = sc.next();
-
-        if (contacts.remove(delete)) {
+        if (list.remove(delete)) {
             System.out.println("Contact Deleted Successfully");
         }
-        else {
-            System.out.println("Contact Not Found: " + delete);
-        }
-
-        System.out.println("Final Contacts: " + contacts);
+        System.out.println("Final Contacts: " + list);
     }
 }
