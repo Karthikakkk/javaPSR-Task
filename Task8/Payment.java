@@ -1,68 +1,38 @@
-
 import java.util.Scanner;
-
-class PaymentMethod {
-
+class Payment {
     void processPayment(double amount) {
-        System.out.println("Payment Method: Payment");
     }
 }
-
-class UPIPayment extends PaymentMethod {
-
-    @Override
+class UPIPayment extends Payment {
     void processPayment(double amount) {
-
         double charge = amount * 0.01;
-        double total = amount + charge;
-
         System.out.println("Payment Method: UPI");
         System.out.println("Transaction Amount: " + amount);
         System.out.println("Additional Charge: " + charge);
-        System.out.println("Final Amount: " + total);
+        System.out.println("Final Amount: " + (amount + charge));
     }
 }
-
-class CardPayment extends PaymentMethod {
-
-    @Override
+class CardPayment extends Payment {
     void processPayment(double amount) {
-
         double charge = amount * 0.02;
-        double total = amount + charge;
-
         System.out.println("Payment Method: CARD");
         System.out.println("Transaction Amount: " + amount);
         System.out.println("Additional Charge: " + charge);
-        System.out.println("Final Amount: " + total);
+        System.out.println("Final Amount: " + (amount + charge));
     }
 }
 
-public class Payment {
-
+class Main {
     public static void main(String[] args) {
-
         Scanner sc = new Scanner(System.in);
-
-        System.out.print("Enter Payment Type: ");
         String type = sc.next();
-
-        System.out.print("Enter Amount: ");
         double amount = sc.nextDouble();
-
-        PaymentMethod p;
-
-        if (type.equalsIgnoreCase("UPI")) {
+        Payment p;
+        if (type.equals("UPI")) {
             p = new UPIPayment();
-        }
-        else if (type.equalsIgnoreCase("CARD")) {
+        } else {
             p = new CardPayment();
         }
-        else {
-            System.out.println("Invalid Payment Type");
-            return;
-        }
-
         p.processPayment(amount);
     }
 }
